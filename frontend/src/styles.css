@@ -241,7 +241,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .btn.wa:hover .wa-icon { transform: scale(1.12) rotate(-6deg); }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 .btn.wide { flex: 1; }
-.panel .btn.wide, .auth-form .btn.wide { width: 100%; }
+.panel .btn.wide, .auth-form .btn.wide, .concierge-card .btn.wide, .form-card .btn.wide { width: 100%; }
 
 .btn::after {
   content: '';
@@ -311,7 +311,7 @@ textarea:focus {
 }
 input[type=color] { padding: 5px; height: 48px; cursor: pointer; }
 input[type=checkbox], input[type=radio] {
-  width: 19px; height: 19px; margin: 0;
+  width: 17px; height: 17px; margin: 0;
   accent-color: var(--blue); flex: none; cursor: pointer;
 }
 [aria-invalid] {
@@ -693,18 +693,18 @@ input[type=checkbox], input[type=radio] {
   box-shadow: 0 0 10px var(--pad);
 }
 
-.stage h1 { font-size: clamp(42px, 6.2vw, 84px); line-height: 1.02; margin-bottom: 0.36em; color: #fff; }
-.stage h2 { font-size: clamp(36px, 4.8vw, 64px); line-height: 1.06; color: #fff; }
+.stage h1 { font-size: clamp(38px, min(5.4vw, 8.2vh), 76px); line-height: 1.03; margin-bottom: 0.34em; color: #fff; }
+.stage h2 { font-size: clamp(34px, min(4.4vw, 6.8vh), 60px); line-height: 1.06; color: #fff; }
 .stage h1 span { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
 .stage h1 i { font-style: normal; display: block; }
-.stage p { font-size: 17.5px; line-height: 1.6; max-width: 38ch; margin-bottom: 30px; color: rgb(248 232 226 / 0.86); }
+.stage p { font-size: 17px; line-height: 1.58; max-width: 38ch; margin-bottom: 24px; color: rgb(248 232 226 / 0.86); }
 
 .swatches {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 4px;
-  margin-top: 34px;
+  margin-top: 24px;
   margin-left: -6px;
 }
 .swatches button {
@@ -975,12 +975,12 @@ input[type=checkbox], input[type=radio] {
 }
 .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .art .second { opacity: 0; transition: opacity 0.55s ease; }
-.card a:hover .second { opacity: 1; }
+.card-link:hover .second { opacity: 1; }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(255px, 100%), 1fr));
-  gap: 32px 22px;
+  gap: 28px 22px;
 }
 .card {
   position: relative;
@@ -989,7 +989,7 @@ input[type=checkbox], input[type=radio] {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
-  padding: 12px 12px 18px;
+  padding: 12px 12px 16px;
   box-shadow: var(--shadow-xs);
   transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.3s;
 }
@@ -998,26 +998,40 @@ input[type=checkbox], input[type=radio] {
   box-shadow: var(--shadow-md);
   border-color: rgb(30 12 24 / 0.14);
 }
-.card a { text-decoration: none; display: block; }
-.card-link { flex: 1; display: flex; flex-direction: column; }
-.card-body { padding: 14px 6px 12px; flex: 1; }
-.card-actions { padding: 4px 4px 0; }
+.card-link {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+}
+.card-body {
+  padding: 14px 6px 12px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.card-actions { padding: 2px 4px 0; }
 .card .btn.wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   width: 100%;
   min-height: 42px;
   padding: 0 16px;
-  font-size: 14px;
+  font-size: 14.5px;
   border-radius: 12px;
 }
 .card h3 {
-  margin: 0 0 5px;
+  margin: 0 0 4px;
   font-size: 17.5px;
   line-height: 1.25;
   color: var(--ink);
   transition: color 0.2s;
 }
-.card a:hover h3 { color: var(--blue); }
-.card p { margin: 0 0 8px; font-size: 13.5px; color: var(--muted); }
+.card-link:hover h3 { color: var(--blue); }
+.card p { margin: 0 0 10px; font-size: 13.5px; color: var(--muted); }
+.card-body .price { margin-top: auto; }
 
 .price { font-weight: 600; font-size: 16px; color: var(--ink); font-variant-numeric: tabular-nums; }
 .price s { margin-left: 10px; font-weight: 400; font-size: 14px; color: var(--muted); }
@@ -1089,14 +1103,17 @@ input[type=checkbox], input[type=radio] {
 
 .shop { display: grid; grid-template-columns: 256px minmax(0, 1fr); gap: 40px; align-items: start; }
 .filters {
-  display: grid; gap: 22px;
+  display: grid; gap: 20px;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
-  padding: 22px;
+  padding: 20px;
   box-shadow: var(--shadow-xs);
   position: sticky;
-  top: 96px;
+  top: 94px;
+  max-height: calc(100dvh - 114px);
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 .filters fieldset { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
 .filters fieldset:last-of-type { border-bottom: 0; padding-bottom: 0; }
@@ -1311,11 +1328,11 @@ legend { padding: 0; margin-bottom: 10px; }
 }
 .auth-orbit {
   position: relative;
-  width: min(290px, 68vw);
+  width: min(240px, 32vh, 64vw);
   aspect-ratio: 1;
   display: grid;
   place-items: center;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 .auth-ring {
   position: absolute;
@@ -1363,8 +1380,8 @@ legend { padding: 0; margin-bottom: 10px; }
 }
 
 .auth-swatches {
-  display: flex; align-items: center; gap: 6px;
-  margin-top: 22px;
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px;
+  margin-top: 20px;
   padding: 6px 10px;
   border-radius: var(--r-pill);
   background: rgb(255 255 255 / 0.07);
@@ -1958,7 +1975,7 @@ tbody tr:last-child td { border-bottom: 0; }
   .top nav a { font-size: 19px; padding: 10px 0; }
   .top form { width: 100% !important; margin: 10px 0 0; }
   .shop, .product, .two { grid-template-columns: minmax(0, 1fr); }
-  .shot, .filters, .panel { position: static; }
+  .shot, .filters, .panel { position: static; max-height: none; overflow: visible; }
   .shop { gap: 20px; }
   .filter-toggle { display: flex; width: 100%; }
   .filters { display: none; margin-top: 12px; }
@@ -1984,8 +2001,11 @@ tbody tr:last-child td { border-bottom: 0; }
 
 @media (max-width: 600px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
-  .card { padding: 8px 8px 14px; }
-  .card h3 { font-size: 15.5px; }
+  .card { padding: 8px 8px 12px; }
+  .card h3 { font-size: 15px; }
+  .card .btn.wa { min-height: 38px; font-size: 13.5px; padding: 0 10px; }
+  .wish { top: 14px; right: 14px; width: 34px; height: 34px; }
+  .sold { top: 14px; left: 14px; font-size: 11px; padding: 3px 9px; }
   .fields { grid-template-columns: minmax(0, 1fr); }
   .varieties { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .trust-inner { grid-template-columns: 1fr; }
