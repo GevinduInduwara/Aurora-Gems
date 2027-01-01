@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Link, NavLink, Route, Routes, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ProductImage } from '../../components/Picture.jsx';
 import OrderView from '../../components/OrderView.jsx';
-import { Alert, Badge, Empty, Failed, Field, Loading, Pager, useTitle } from '../../components/ui.jsx';
+import { Alert, Badge, BrandMark, Empty, Failed, Field, Loading, Pager, useTitle } from '../../components/ui.jsx';
 import { api } from '../../lib/api.js';
 import { cap, dateTime, money } from '../../lib/format.js';
 import { useStore } from '../../lib/store.jsx';
@@ -139,7 +139,7 @@ export default function Admin() {
   return (
     <div className="admin">
       <header>
-        <Link to="/" className="brand">{config.store.name}</Link>
+        <Link to="/" className="brand"><BrandMark /><span>{config.store.name}</span></Link>
         <nav aria-label="Admin"><NavLink to="/admin" end>Overview</NavLink><NavLink to="/admin/orders">Orders</NavLink><NavLink to="/admin/products">Products</NavLink><NavLink to="/admin/enquiries">Enquiries</NavLink></nav>
         <div className="row"><Link to="/">View shop</Link><button className="link" onClick={() => logout().then(() => navigate('/')).catch((e) => notify(e.message))}>Sign out</button></div>
       </header>

@@ -9,7 +9,7 @@ import Layout, { Toast } from './components/Layout.jsx';
 import { Empty, Loading } from './components/ui.jsx';
 import { StoreProvider, useStore } from './lib/store.jsx';
 import Account from './pages/Account.jsx';
-import { Forgot, Login, Register, Reset } from './pages/Auth.jsx';
+import { AuthLayout, Forgot, Login, Register, Reset } from './pages/Auth.jsx';
 import Bag from './pages/Bag.jsx';
 import Checkout from './pages/Checkout.jsx';
 import Contact from './pages/Contact.jsx';
@@ -54,10 +54,12 @@ const router = createBrowserRouter(createRoutesFromElements(
       <Route path="/checkout" element={<Checkout />} />
       <Route path="/order/:number?" element={<Order />} />
       <Route path="/contact" element={<Contact />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
-      <Route path="/forgot-password" element={<Forgot />} />
-      <Route path="/reset-password" element={<Reset />} />
+      <Route element={<AuthLayout />}>
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/forgot-password" element={<Forgot />} />
+        <Route path="/reset-password" element={<Reset />} />
+      </Route>
       <Route element={<Guard />}><Route path="/account/:tab?" element={<Account />} /></Route>
       <Route path="*" element={<Empty title="We could not find that page"><Link className="btn" to="/">Back to the shop</Link></Empty>} />
     </Route>

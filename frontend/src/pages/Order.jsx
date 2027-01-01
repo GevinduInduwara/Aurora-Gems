@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { GemCutout } from '../components/Picture.jsx';
 import OrderView from '../components/OrderView.jsx';
+import { GemCutout } from '../components/Picture.jsx';
 import { Alert, Badge, Failed, Field, Loading, useTitle } from '../components/ui.jsx';
 import { api } from '../lib/api.js';
 import { date, money } from '../lib/format.js';
@@ -50,14 +50,17 @@ export default function Order() {
   const o = q.data?.order;
   if (!o) {
     return (
-      <form className="wrap narrow stack" onSubmit={find}>
-        <h1>Track an order</h1>
-        <p>Your order number is in the email we sent you.</p>
-        <Alert>{q.error?.message}</Alert>
-        <Field label="Order number" name="number" required defaultValue={number} placeholder="AUR-" autoCapitalize="characters" />
-        <Field label="Email used for the order" name="email" type="email" autoComplete="email" required defaultValue={email || user?.email} />
-        <button className="btn">Find order</button>
-      </form>
+      <div className="wrap narrow">
+        <form className="form-card stack" onSubmit={find}>
+          <span className="eyebrow">Order Tracking</span>
+          <h1>Track your order</h1>
+          <p className="muted">Enter the order number from your confirmation email to check live status.</p>
+          <Alert>{q.error?.message}</Alert>
+          <Field label="Order number" name="number" required defaultValue={number} placeholder="AUR-" autoCapitalize="characters" />
+          <Field label="Email used for the order" name="email" type="email" autoComplete="email" required defaultValue={email || user?.email} />
+          <button className="btn primary wide">Find order</button>
+        </form>
+      </div>
     );
   }
   const step = STEPS.indexOf(o.status);
@@ -65,13 +68,14 @@ export default function Order() {
   return (
     <div className="wrap">
       {params.get('placed') && <div className="rain" aria-hidden="true">{RAIN.map(([cut, c], i) => <GemCutout key={i} cut={cut} color={c} className={`d${i}`} />)}</div>}
+      <span className="eyebrow">{params.get('placed') ? 'Order Confirmed' : 'Order Status'}</span>
       <h1>{params.get('placed') ? 'Thank you for your order' : `Order ${o.number}`}</h1>
-      <p>{params.get('placed') && <><strong>{o.number}</strong>, </>}placed on {date(o.createdAt)} <Badge value={o.status} /> <Badge value={o.paymentStatus} /></p>
+      <p className="row">{params.get('placed') && <strong>{o.number}</strong>}<span>Placed on {date(o.createdAt)}</span><Badge value={o.status} /><Badge value={o.paymentStatus} /></p>
       {o.status === 'cancelled' ? <Alert>This order was cancelled.</Alert> : <ol className="steps">{STEP_NAMES.map((s, i) => <li key={s} className={i <= step ? 'done' : ''} aria-current={i === step ? 'step' : undefined}>{s}</li>)}</ol>}
       {awaiting && o.paymentMethod === 'card' && o.status === 'pending' && (
         <div className="notice">
-          <p>{returned ? 'We are waiting for PayHere to confirm your payment. This page updates by itself.' : 'This order has not been paid yet. We hold the pieces for one hour.'}</p>
-          <Alert>{payError}</Alert>{!returned && <button className="btn" onClick={pay}>Pay {money(o.total)}</button>}
+          <p>{returned ? 'We are waiting for PayHere to confirm your payment. This page updates automatically.' : 'This order has not been paid yet. We hold the pieces for one hour.'}</p>
+          <Alert>{payError}</Alert>{!returned && <button className="btn primary" onClick={pay}>Pay {money(o.total)}</button>}
         </div>
       )}
       {awaiting && o.paymentMethod === 'bank' && <div className="notice"><h2>Transfer {money(o.total)}</h2><p className="pre">{config.bankDetails}</p><p>Use <strong>{o.number}</strong> as the reference.</p></div>}
