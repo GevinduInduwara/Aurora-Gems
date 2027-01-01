@@ -4,6 +4,7 @@ import { config } from './config.js';
 import { expireUnpaidCardOrders } from './services/orders.js';
 
 await mongoose.connect(config.mongoUri);
+console.log(`MongoDB connected: ${mongoose.connection.name} on ${mongoose.connection.host}`);
 const server = app.listen(config.port, (err) => {
   if (err) throw err;
   console.log(`Aurora API running on http://localhost:${config.port}`);
