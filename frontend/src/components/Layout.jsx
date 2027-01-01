@@ -10,7 +10,7 @@ export function Toast() {
 }
 
 export default function Layout() {
-  const { user, count, config } = useStore();
+  const { user, config } = useStore();
   const { store } = config;
   const location = useLocation();
   const navigate = useNavigate();
@@ -56,7 +56,6 @@ export default function Layout() {
         </nav>
         <div className="tools">
           <Link className="iconbtn" viewTransition to={user ? '/account' : '/login'} aria-label={user ? 'Your account' : 'Sign in'}><Icon name="user" /></Link>
-          <Link className="iconbtn" viewTransition to="/bag" aria-label={`Bag, ${count} item${count === 1 ? '' : 's'}`}><span id="bag-icon"><Icon name="bag" /></span>{count > 0 && <span key={count} className="count">{count}</span>}</Link>
         </div>
       </header>
       <main id="main" key={pageKey} className={isHome ? '' : 'page-enter'}><Outlet /></main>

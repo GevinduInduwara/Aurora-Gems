@@ -10,8 +10,6 @@ import { Empty, Loading } from './components/ui.jsx';
 import { StoreProvider, useStore } from './lib/store.jsx';
 import Account from './pages/Account.jsx';
 import { AuthLayout, Forgot, Login, Register, Reset } from './pages/Auth.jsx';
-import Bag from './pages/Bag.jsx';
-import Checkout from './pages/Checkout.jsx';
 import Contact from './pages/Contact.jsx';
 import Home from './pages/Home.jsx';
 import Order from './pages/Order.jsx';
@@ -50,8 +48,6 @@ const router = createBrowserRouter(createRoutesFromElements(
       <Route path="/gems" element={<Shop key="g" type="gem" />} />
       <Route path="/search" element={<Shop key="s" />} />
       <Route path="/product/:slug" element={<Product />} />
-      <Route path="/bag" element={<Bag />} />
-      <Route path="/checkout" element={<Checkout />} />
       <Route path="/order/:number?" element={<Order />} />
       <Route path="/contact" element={<Contact />} />
       <Route element={<AuthLayout />}>

@@ -3,23 +3,21 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { Reveal } from '../components/Motion.jsx';
 import { ProductImage, Viewer } from '../components/Picture.jsx';
-import { Alert, Empty, Failed, Loading, Price, ProductGrid, useTitle, WishButton } from '../components/ui.jsx';
+import { Empty, Failed, Loading, Price, ProductGrid, useTitle, WhatsAppButton, WishButton } from '../components/ui.jsx';
 import { api } from '../lib/api.js';
-import { flyToBag } from '../lib/fly.js';
 import { cap, money } from '../lib/format.js';
 import { useStore } from '../lib/store.jsx';
 
 export default function Product() {
   const { slug } = useParams();
   const known = useLocation().state?.product; // from the card, so the page appears at once
-  const { add, config } = useStore();
+  const { config } = useStore();
   const [shot, setShot] = useState(0);
   const [size, setSize] = useState('');
-  const [error, setError] = useState('');
   const q = useQuery({ queryKey: ['product', slug], queryFn: () => api(`/products/${encodeURIComponent(slug)}`), placeholderData: known?.slug === slug ? { product: known, related: [] } : undefined });
   const p = q.data?.product;
   useTitle(p?.name);
-  useEffect(() => { setShot(0); setSize(''); setError(''); }, [slug]);
+  useEffect(() => { setShot(0); setSize(''); }, [slug]);
 
   if (q.isPending) return <Loading />;
   if (q.error?.status === 404) return <Empty title="This piece is no longer listed"><Link className="btn" to="/">Back to the shop</Link></Empty>;
@@ -31,12 +29,7 @@ export default function Product() {
     ['Origin', p.origin], ['Treatment', p.treatment], ['Dimensions', p.dimensions], ['Weight', p.weightGrams && `${p.weightGrams} g`],
     ['Certificate', [p.certificateLab, p.certificateNumber].filter(Boolean).join(' ')], ['SKU', p.sku],
   ].filter(([, v]) => v);
-  const buy = () => {
-    if (p.sizes.length && !size) return setError('Please choose a size first.');
-    setError('');
-    add(p, size);
-    flyToBag(document.querySelector('.product .art img'));
-  };
+
   return (
     <div className="wrap">
       <nav className="crumbs" aria-label="Breadcrumb">
@@ -54,18 +47,25 @@ export default function Product() {
           <span className="eyebrow">{gem ? (p.origin || 'Natural Loose Gem') : cap(p.category || 'Fine Jewellery')}</span>
           <h1>{p.name}</h1>
           <Price product={p} />
-          <p className={p.stock ? 'stock' : 'stock out'}>{!p.stock ? 'Sold out' : p.stock === 1 ? (gem ? 'One of a kind · Available now' : 'Only one left') : 'In stock · Ready to dispatch'}</p>
+          <p className={p.stock ? 'stock' : 'stock out'}>{!p.stock ? 'Sold out · Ask about similar pieces' : p.stock === 1 ? (gem ? 'One of a kind · Available now' : 'Only one left') : 'In stock · Available for inquiry'}</p>
           {p.sizes.length > 0 && (
-            <fieldset className="sizes"><legend>Select size</legend>{p.sizes.map((s) => <label key={s}><input type="radio" name="size" value={s} checked={size === s} onChange={() => { setSize(s); setError(''); }} /><span>{s}</span></label>)}</fieldset>
+            <fieldset className="sizes">
+              <legend>Preferred size (optional)</legend>
+              {p.sizes.map((s) => (
+                <label key={s}>
+                  <input type="radio" name="size" value={s} checked={size === s} onChange={() => setSize(s)} />
+                  <span>{s}</span>
+                </label>
+              ))}
+            </fieldset>
           )}
-          <Alert>{error}</Alert>
           <div className="row">
-            <button className="btn primary wide" disabled={!p.stock} onClick={buy}>{p.stock ? 'Add to bag' : 'Sold out'}</button>
+            <WhatsAppButton product={p} size={size} className="wide" label={p.stock ? 'Inquire on WhatsApp' : 'Inquire for similar'} />
             <WishButton product={p} withText />
           </div>
           <p className="muted small" style={{ marginTop: '14px' }}>
-            Delivery {p.price >= config.freeShippingOver ? 'is complimentary for this piece' : `is ${money(config.shippingFee)}, or complimentary over ${money(config.freeShippingOver)}`}.{' '}
-            <Link viewTransition to={`/contact?product=${p.slug}`}>Ask our concierge</Link>
+            {config.freeShippingOver > 0 && <>Delivery {p.price >= config.freeShippingOver ? 'is complimentary for this piece' : `is ${money(config.shippingFee)}, or complimentary over ${money(config.freeShippingOver)}`}.{' '}</>}
+            Prefer email? <Link viewTransition to={`/contact?product=${p.slug}`}>Send an enquiry form</Link>
           </p>
           <div className="perks-mini">
             <div><strong>Natural Stone</strong>Verified provenance</div>

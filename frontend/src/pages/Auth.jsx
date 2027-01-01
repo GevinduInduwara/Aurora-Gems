@@ -94,7 +94,7 @@ export function AuthLayout() {
         <div className="auth-stage-perks">
           <div><strong>Saved wishlists</strong>Keep favourite stones &amp; rings together</div>
           <div><strong>Live tracking</strong>Follow orders from bench to doorstep</div>
-          <div><strong>Faster checkout</strong>Saved details for effortless ordering</div>
+          <div><strong>Direct concierge</strong>Inquire on any stone via WhatsApp in one tap</div>
         </div>
       </aside>
 

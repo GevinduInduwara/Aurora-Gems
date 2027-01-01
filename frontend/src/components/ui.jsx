@@ -2,6 +2,7 @@ import { useEffect, useId, useState } from 'react';
 import { Link, useNavigate, useViewTransitionState } from 'react-router-dom';
 import { cap, money } from '../lib/format.js';
 import { useStore } from '../lib/store.jsx';
+import { whatsappUrl } from '../lib/whatsapp.js';
 import { Reveal } from './Motion.jsx';
 import { ProductImage } from './Picture.jsx';
 
@@ -13,7 +14,6 @@ export function useTitle(title) {
 const PATHS = {
   search: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13M15.5 15.5 21 21',
   user: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4.5 20.5c.8-4 3.7-6 7.5-6s6.7 2 7.5 6',
-  bag: 'M5 8h14l1 13H4zM8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5',
   heart: 'M12 20.5C5 16 3 12.5 3 9.2A4.7 4.7 0 0 1 12 7a4.7 4.7 0 0 1 9 2.2c0 3.3-2 6.8-9 11.3z',
   menu: 'M3 7h18M3 12h18M3 17h18',
   close: 'M5 5l14 14M19 5 5 19',
@@ -31,6 +31,29 @@ export const Icon = ({ name, filled }) => (
     <path d={PATHS[name]} />
   </svg>
 );
+
+export const WhatsAppIcon = () => (
+  <svg className="wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.32-1.66a11.84 11.84 0 0 0 5.74 1.46h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.17-3.44-8.42ZM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.65-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.89-9.89 9.89Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.08-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z" />
+  </svg>
+);
+
+export function WhatsAppButton({ product, size = '', label = 'Inquire', className = '' }) {
+  const { config } = useStore();
+  const href = whatsappUrl(product, { phone: config.store.phone, size, storeName: config.store.name });
+  return (
+    <a
+      className={`btn wa ${className}`.trim()}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={product ? `Inquire about ${product.name} on WhatsApp` : 'Inquire on WhatsApp'}
+    >
+      <WhatsAppIcon />
+      <span>{label}</span>
+    </a>
+  );
+}
 
 export const BrandMark = () => (
   <svg className="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">
@@ -113,7 +136,7 @@ export function ProductCard({ product: p, index = 0 }) {
   };
   return (
     <Reveal as="article" className="card" delay={(index % 4) * 55}>
-      <Link viewTransition to={to} state={{ product: p }}>
+      <Link viewTransition className="card-link" to={to} state={{ product: p }}>
         <div className="tilt" onPointerMove={tilt}><ProductImage product={p} turn style={morphing ? { viewTransitionName: 'product-image' } : undefined} /></div>
         <div className="card-body">
           <h3>{p.name}</h3>
@@ -121,6 +144,9 @@ export function ProductCard({ product: p, index = 0 }) {
           <Price product={p} />
         </div>
       </Link>
+      <div className="card-actions">
+        <WhatsAppButton product={p} label="Inquire" />
+      </div>
       <WishButton product={p} />
       {p.stock === 0 && <span className="sold">Sold out</span>}
     </Reveal>

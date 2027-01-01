@@ -225,6 +225,20 @@ button, input, select, textarea { font: inherit; color: inherit; }
   color: #fff;
   box-shadow: 0 12px 24px -10px rgb(181 23 56 / 0.45);
 }
+.btn.wa {
+  background: #169c4b;
+  border-color: #169c4b;
+  color: #fff;
+  box-shadow: 0 10px 24px -10px rgb(22 156 75 / 0.48);
+}
+.btn.wa:hover:not(:disabled) {
+  background: #117d3b;
+  border-color: #117d3b;
+  color: #fff;
+  box-shadow: 0 14px 28px -10px rgb(17 125 59 / 0.55);
+}
+.wa-icon { width: 18px; height: 18px; display: block; flex: none; transition: transform 0.3s var(--ease-spring); }
+.btn.wa:hover .wa-icon { transform: scale(1.12) rotate(-6deg); }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 .btn.wide { flex: 1; }
 .panel .btn.wide, .auth-form .btn.wide { width: 100%; }
@@ -985,7 +999,16 @@ input[type=checkbox], input[type=radio] {
   border-color: rgb(30 12 24 / 0.14);
 }
 .card a { text-decoration: none; display: block; }
-.card-body { padding: 14px 6px 0; }
+.card-link { flex: 1; display: flex; flex-direction: column; }
+.card-body { padding: 14px 6px 12px; flex: 1; }
+.card-actions { padding: 4px 4px 0; }
+.card .btn.wa {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 16px;
+  font-size: 14px;
+  border-radius: 12px;
+}
 .card h3 {
   margin: 0 0 5px;
   font-size: 17.5px;

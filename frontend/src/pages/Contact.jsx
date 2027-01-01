@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Alert, Field, useTitle } from '../components/ui.jsx';
+import { Alert, Field, useTitle, WhatsAppButton } from '../components/ui.jsx';
 import { api } from '../lib/api.js';
 import { useStore } from '../lib/store.jsx';
 
@@ -42,6 +42,9 @@ export default function Contact() {
             {store.phone && <div><dt>Telephone</dt><dd><a href={`tel:${store.phone.replace(/\s/g, '')}`}>{store.phone}</a></dd></div>}
             {store.email && <div><dt>Email</dt><dd><a href={`mailto:${store.email}`}>{store.email}</a></dd></div>}
           </dl>
+          <div style={{ marginTop: '24px' }}>
+            <WhatsAppButton product={product} label="Chat on WhatsApp" className="wide" />
+          </div>
         </aside>
 
         <form className="form-card stack" onSubmit={submit}>
